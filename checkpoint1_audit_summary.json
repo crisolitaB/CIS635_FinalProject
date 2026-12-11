@@ -1,0 +1,95 @@
+{
+  "sources": {
+    "acs_vintage": "2023 ACS 5-Year Estimates (Kent County, MI: FIPS 26081)",
+    "tiger_vintage": "TIGER/Line 2023 Michigan Tracts & Grand Rapids Place Boundary",
+    "nces_ccd_year": 2022,
+    "nces_schools_matched": 827
+  },
+  "row_and_geometry_counts": {
+    "total_kent_county_tracts": 145,
+    "grand_rapids_city_tracts": 51,
+    "suburban_kent_county_tracts": 94,
+    "duplicate_geoids": 0,
+    "low_pop25_tracts_lt100": 0
+  },
+  "missingness_nonzero_columns": {
+    "median_home_value": 2,
+    "dist_nearest_title1_km": 145,
+    "title1_share_within_3km": 145
+  },
+  "target_pct_bachelors_plus": {
+    "all_kent_county": {
+      "n": 145,
+      "mean": 37.97,
+      "std": 17.38,
+      "min": 6.27,
+      "q25": 24.54,
+      "median": 36.97,
+      "q75": 47.76,
+      "max": 86.65
+    },
+    "grand_rapids_city": {
+      "n": 51,
+      "mean": 38.97,
+      "std": 16.65,
+      "min": 6.27,
+      "q25": 27.39,
+      "median": 42.36,
+      "q75": 49.33,
+      "max": 70.5
+    },
+    "suburban_kent_county": {
+      "n": 94,
+      "mean": 37.43,
+      "std": 17.82,
+      "min": 7.2,
+      "q25": 24.44,
+      "median": 32.91,
+      "q75": 46.47,
+      "max": 86.65
+    }
+  },
+  "secondary_pct_hs_plus": {
+    "all_kent_county": {
+      "n": 145,
+      "mean": 91.35,
+      "std": 9.04,
+      "min": 43.27,
+      "q25": 87.93,
+      "median": 93.86,
+      "q75": 97.1,
+      "max": 99.74
+    },
+    "grand_rapids_city": {
+      "n": 51,
+      "mean": 88.12,
+      "std": 12.85,
+      "min": 43.27,
+      "q25": 85.08,
+      "median": 93.54,
+      "q75": 96.52,
+      "max": 99.08
+    },
+    "suburban_kent_county": {
+      "n": 94,
+      "mean": 93.1,
+      "std": 5.38,
+      "min": 75.76,
+      "q25": 90.09,
+      "median": 94.15,
+      "q75": 97.45,
+      "max": 99.74
+    }
+  },
+  "folch_2016_reliability_check": {
+    "median_cv_income_pct": 10.77,
+    "tracts_high_cv_income_gt30pct": 5,
+    "median_cv_bachelors_pct": 17.48,
+    "tracts_high_cv_bachelors_gt30pct": 11
+  },
+  "governance_and_leakage_check": {
+    "pii_present": false,
+    "data_level": "Public aggregate census tracts & public K-12 school directory",
+    "leakage_guardrail": "pct_bachelors_plus & pct_hs_plus excluded from RQ2/RQ3 feature matrices"
+  }
+}

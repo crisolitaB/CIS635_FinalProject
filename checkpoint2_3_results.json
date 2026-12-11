@@ -1,0 +1,340 @@
+{
+  "dataset_summary": {
+    "acs_year": 2023,
+    "n_tracts_total": 145,
+    "n_tracts_grand_rapids": 51,
+    "n_tracts_suburban": 94,
+    "nces_ccd_year": 2022,
+    "kent_county_public_schools_clipped": 234
+  },
+  "rq1_spatial_autocorrelation": {
+    "global_moran_bachelors_plus": {
+      "I": 0.5396,
+      "expected_I": -0.0069,
+      "z_sim": 11.452,
+      "p_sim": 0.001,
+      "n_tracts": 145
+    },
+    "global_moran_hs_plus": {
+      "I": 0.4813,
+      "z_sim": 10.95,
+      "p_sim": 0.001
+    },
+    "folch_2016_sensitivity_reliable_tracts_only": {
+      "n_reliable_tracts": 134,
+      "n_excluded_high_cv_gt30": 11,
+      "I": 0.5036,
+      "z_sim": 9.806,
+      "p_sim": 0.001
+    },
+    "lisa_counts_overall": {
+      "Not Significant": 95,
+      "Low-Low": 23,
+      "High-High": 23,
+      "Low-High": 3,
+      "High-Low": 1
+    },
+    "lisa_counts_grand_rapids": {
+      "Not Significant": 36,
+      "High-High": 9,
+      "Low-Low": 5,
+      "High-Low": 1
+    },
+    "lisa_counts_suburban": {
+      "Not Significant": 59,
+      "Low-Low": 18,
+      "High-High": 14,
+      "Low-High": 3
+    },
+    "mann_whitney_gr_vs_suburb": {
+      "pct_bachelors_plus_p": 0.2939,
+      "pct_hs_plus_p": 0.0457
+    },
+    "feature_correlations_with_bachelors_plus": {
+      "median_hh_income": {
+        "pearson_r": 0.705,
+        "pearson_p": 0.0,
+        "spearman_rho": 0.659
+      },
+      "poverty_rate": {
+        "pearson_r": -0.43,
+        "pearson_p": 0.0,
+        "spearman_rho": -0.45
+      },
+      "broadband_rate": {
+        "pearson_r": 0.318,
+        "pearson_p": 0.0001,
+        "spearman_rho": 0.332
+      },
+      "no_computer_rate": {
+        "pearson_r": -0.229,
+        "pearson_p": 0.00549,
+        "spearman_rho": -0.24
+      },
+      "renter_rate": {
+        "pearson_r": -0.267,
+        "pearson_p": 0.00118,
+        "spearman_rho": -0.29
+      },
+      "median_home_value": {
+        "pearson_r": 0.78,
+        "pearson_p": 0.0,
+        "spearman_rho": 0.78
+      },
+      "zero_vehicle_rate": {
+        "pearson_r": -0.208,
+        "pearson_p": 0.01222,
+        "spearman_rho": -0.171
+      },
+      "unemployment_rate": {
+        "pearson_r": -0.308,
+        "pearson_p": 0.00017,
+        "spearman_rho": -0.304
+      },
+      "pop_density_sqkm": {
+        "pearson_r": -0.149,
+        "pearson_p": 0.07451,
+        "spearman_rho": -0.145
+      },
+      "schools_within_2km": {
+        "pearson_r": -0.11,
+        "pearson_p": 0.18776,
+        "spearman_rho": -0.15
+      },
+      "dist_nearest_school_km": {
+        "pearson_r": -0.025,
+        "pearson_p": 0.7669,
+        "spearman_rho": 0.1
+      }
+    }
+  },
+  "rq2_unsupervised_profiling": {
+    "features_used": [
+      "median_hh_income",
+      "poverty_rate",
+      "broadband_rate",
+      "no_computer_rate",
+      "renter_rate",
+      "median_home_value",
+      "zero_vehicle_rate",
+      "unemployment_rate",
+      "pop_density_sqkm",
+      "schools_within_2km",
+      "dist_nearest_school_km"
+    ],
+    "k_selection_table": [
+      {
+        "k": 2,
+        "kmeans_silhouette": 0.2523,
+        "kmeans_calinski_harabasz": 60.57,
+        "ward_silhouette": 0.244,
+        "ward_calinski_harabasz": 47.61
+      },
+      {
+        "k": 3,
+        "kmeans_silhouette": 0.2215,
+        "kmeans_calinski_harabasz": 47.88,
+        "ward_silhouette": 0.2365,
+        "ward_calinski_harabasz": 44.28
+      },
+      {
+        "k": 4,
+        "kmeans_silhouette": 0.2019,
+        "kmeans_calinski_harabasz": 40.96,
+        "ward_silhouette": 0.1375,
+        "ward_calinski_harabasz": 38.42
+      },
+      {
+        "k": 5,
+        "kmeans_silhouette": 0.2075,
+        "kmeans_calinski_harabasz": 38.36,
+        "ward_silhouette": 0.1552,
+        "ward_calinski_harabasz": 35.4
+      },
+      {
+        "k": 6,
+        "kmeans_silhouette": 0.212,
+        "kmeans_calinski_harabasz": 35.42,
+        "ward_silhouette": 0.1645,
+        "ward_calinski_harabasz": 32.8
+      }
+    ],
+    "selected_k_for_profiling": 3,
+    "cluster_profiles_ordered_low_to_high_attainment": {
+      "Cluster_0": {
+        "n_tracts": 20,
+        "pct_in_grand_rapids": 95.0,
+        "mean_pct_bachelors_plus": 27.86,
+        "mean_pct_hs_plus": 80.47,
+        "mean_median_hh_income": 46938.0,
+        "mean_poverty_rate": 30.53,
+        "mean_broadband_rate": 84.69,
+        "mean_renter_rate": 60.62,
+        "mean_zero_vehicle_rate": 17.48,
+        "lisa_low_low_count": 5,
+        "lisa_high_high_count": 1,
+        "mean_schools_within_2km": 9.15
+      },
+      "Cluster_1": {
+        "n_tracts": 75,
+        "pct_in_grand_rapids": 38.7,
+        "mean_pct_bachelors_plus": 33.43,
+        "mean_pct_hs_plus": 90.84,
+        "mean_median_hh_income": 71719.0,
+        "mean_poverty_rate": 11.81,
+        "mean_broadband_rate": 90.81,
+        "mean_renter_rate": 36.45,
+        "mean_zero_vehicle_rate": 6.83,
+        "lisa_low_low_count": 16,
+        "lisa_high_high_count": 7,
+        "mean_schools_within_2km": 6.32
+      },
+      "Cluster_2": {
+        "n_tracts": 50,
+        "pct_in_grand_rapids": 6.0,
+        "mean_pct_bachelors_plus": 48.83,
+        "mean_pct_hs_plus": 96.46,
+        "mean_median_hh_income": 113190.0,
+        "mean_poverty_rate": 4.84,
+        "mean_broadband_rate": 93.32,
+        "mean_renter_rate": 11.3,
+        "mean_zero_vehicle_rate": 2.37,
+        "lisa_low_low_count": 2,
+        "lisa_high_high_count": 15,
+        "mean_schools_within_2km": 1.98
+      }
+    }
+  },
+  "rq3_supervised_modeling": {
+    "target": "pct_bachelors_plus",
+    "n_features": 11,
+    "validation_schemes": [
+      "Standard 5-Fold CV",
+      "Spatial Block 5-Fold GroupKFold (5 geographic blocks)"
+    ],
+    "model_comparison": {
+      "OLS_Baseline": {
+        "standard_5fold_cv": {
+          "r2_mean": 0.6717,
+          "r2_std": 0.0802,
+          "rmse_mean": 9.741,
+          "mae_mean": 7.938
+        },
+        "spatial_block_5fold_cv": {
+          "r2_mean": 0.5676,
+          "r2_std": 0.1459,
+          "rmse_mean": 9.786,
+          "mae_mean": 8.1
+        },
+        "spatial_residual_moran_I": 0.4337,
+        "spatial_residual_moran_p": 0.001
+      },
+      "Ridge_L2": {
+        "standard_5fold_cv": {
+          "r2_mean": 0.6725,
+          "r2_std": 0.0728,
+          "rmse_mean": 9.739,
+          "mae_mean": 7.895
+        },
+        "spatial_block_5fold_cv": {
+          "r2_mean": 0.5677,
+          "r2_std": 0.1726,
+          "rmse_mean": 9.748,
+          "mae_mean": 8.108
+        },
+        "spatial_residual_moran_I": 0.4937,
+        "spatial_residual_moran_p": 0.001
+      },
+      "Random_Forest": {
+        "standard_5fold_cv": {
+          "r2_mean": 0.6878,
+          "r2_std": 0.0984,
+          "rmse_mean": 9.434,
+          "mae_mean": 7.48
+        },
+        "spatial_block_5fold_cv": {
+          "r2_mean": 0.5403,
+          "r2_std": 0.1611,
+          "rmse_mean": 9.933,
+          "mae_mean": 8.288
+        },
+        "spatial_residual_moran_I": 0.5172,
+        "spatial_residual_moran_p": 0.001
+      },
+      "Gradient_Boosting": {
+        "standard_5fold_cv": {
+          "r2_mean": 0.7126,
+          "r2_std": 0.1038,
+          "rmse_mean": 9.002,
+          "mae_mean": 7.035
+        },
+        "spatial_block_5fold_cv": {
+          "r2_mean": 0.5972,
+          "r2_std": 0.166,
+          "rmse_mean": 9.266,
+          "mae_mean": 7.559
+        },
+        "spatial_residual_moran_I": 0.4797,
+        "spatial_residual_moran_p": 0.001
+      }
+    },
+    "best_model_spatial_cv": "Gradient_Boosting",
+    "permutation_importance_best_model": [
+      {
+        "feature": "median_home_value",
+        "importance_mean": 0.8305,
+        "importance_std": 0.073
+      },
+      {
+        "feature": "median_hh_income",
+        "importance_mean": 0.4086,
+        "importance_std": 0.0479
+      },
+      {
+        "feature": "schools_within_2km",
+        "importance_mean": 0.1138,
+        "importance_std": 0.0159
+      },
+      {
+        "feature": "pop_density_sqkm",
+        "importance_mean": 0.0453,
+        "importance_std": 0.0052
+      },
+      {
+        "feature": "zero_vehicle_rate",
+        "importance_mean": 0.0374,
+        "importance_std": 0.0051
+      },
+      {
+        "feature": "unemployment_rate",
+        "importance_mean": 0.0316,
+        "importance_std": 0.0054
+      },
+      {
+        "feature": "broadband_rate",
+        "importance_mean": 0.0144,
+        "importance_std": 0.0025
+      },
+      {
+        "feature": "no_computer_rate",
+        "importance_mean": 0.0139,
+        "importance_std": 0.0023
+      },
+      {
+        "feature": "renter_rate",
+        "importance_mean": 0.0126,
+        "importance_std": 0.002
+      },
+      {
+        "feature": "dist_nearest_school_km",
+        "importance_mean": 0.0094,
+        "importance_std": 0.0017
+      },
+      {
+        "feature": "poverty_rate",
+        "importance_mean": 0.0048,
+        "importance_std": 0.0007
+      }
+    ]
+  }
+}
